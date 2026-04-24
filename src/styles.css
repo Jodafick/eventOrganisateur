@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Noir / fond (dégradé) #0B0A0D */
+  --bg: 11 10 13;
+  /* Gris très sombre (barre/overlay) #14131A */
+  --surface: 20 19 26;
+  --surface-2: 27 25 35;
+  /* Blanc (texte principal) #FFFFFF */
+  --txt: 255 255 255;
+  /* Gris texte secondaire #B7B7C2 */
+  --txt-2: 183 183 194;
+  --border: 49 45 63;
+  /* Rose/majeur #F24E8B */
+  --accent: 242 78 139;
+  /* Rose clair #FF76A8 */
+  --accent-2: 255 118 168;
+  /* Magenta foncé #D61F6D (accent texte / surlignages) */
+  --accent-3: 214 31 109;
+  --danger: 255 77 109;
+  --success: 52 211 153;
+  --warn: 245 158 11;
+}
+
+html[data-theme='light'] {
+  --bg: 247 248 252;
+  --surface: 255 255 255;
+  --surface-2: 245 246 250;
+  --txt: 20 19 26;
+  --txt-2: 92 104 126;
+  --border: 224 229 240;
+  --accent: 214 31 109;
+  --accent-2: 242 78 139;
+  --accent-3: 255 118 168;
+  --danger: 225 29 72;
+  --success: 5 150 105;
+  --warn: 180 83 9;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+  html[data-theme='light'] {
+    color-scheme: light;
+  }
+  body {
+    @apply antialiased;
+  }
+  ::selection {
+    background: rgb(var(--accent) / 0.35);
+    color: rgb(var(--txt));
+  }
+}
+
+@layer utilities {
+  .scrollbar-thin::-webkit-scrollbar { height: 6px; width: 6px; }
+  .scrollbar-thin::-webkit-scrollbar-thumb { background: rgb(var(--border)); border-radius: 9999px; }
+  .scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
+
+  .ring-accent-soft { box-shadow: 0 0 0 4px rgb(var(--accent) / 0.18); }
+
+  .brand-text {
+    background: linear-gradient(90deg, rgb(var(--accent)), rgb(var(--accent-2)));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+@media print {
+  .no-print { display: none !important; }
+}
